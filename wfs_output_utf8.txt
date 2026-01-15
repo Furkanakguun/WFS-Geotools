@@ -1,0 +1,322 @@
+﻿<?xml version="1.0" encoding="UTF-8"?><wfs:WFS_Capabilities xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:fes="http://www.opengis.net/fes/2.0" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:ows="http://www.opengis.net/ows/1.1" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xlink="http://www.w3.org/1999/xlink" version="2.0.0">
+  <ows:ServiceIdentification>
+    <ows:Title>PiriMAP WFS</ows:Title>
+    <ows:Abstract>Web Feature Service maintained by MilSOFT Software Technologies Inc., contact pirimap@milsoft.com.tr</ows:Abstract>
+    <ows:Keywords>
+      <ows:Keyword>Country</ows:Keyword>
+      <ows:Keyword>Feature</ows:Keyword>
+      <ows:Keyword>PiriMAP</ows:Keyword>
+    </ows:Keywords>
+    <ows:ServiceType>WFS</ows:ServiceType>
+    <ows:ServiceTypeVersion>2.0.0</ows:ServiceTypeVersion>
+    <ows:Fees>None</ows:Fees>
+  </ows:ServiceIdentification>
+  <ows:ServiceProvider>
+    <ows:ProviderName>MilSOFT Software Technologies Inc.</ows:ProviderName>
+    <ows:ProviderSite xlink:href="http://milsoft.com.tr"/>
+    <ows:ServiceContact>
+      <ows:IndividualName>Furkan Akgun</ows:IndividualName>
+      <ows:PositionName>Software Engineer</ows:PositionName>
+      <ows:ContactInfo>
+        <ows:Phone/>
+        <ows:Address>
+          <ows:City>Ankara</ows:City>
+          <ows:PostalCode>06531</ows:PostalCode>
+          <ows:Country>Turkey</ows:Country>
+        </ows:Address>
+        <ows:OnlineResource xlink:href="http://pirimap.milsoft.com.tr"/>
+        <ows:HoursOfService>24x7</ows:HoursOfService>
+        <ows:ContactInstructions>Please send e-mail or make a phone call.</ows:ContactInstructions>
+      </ows:ContactInfo>
+      <ows:Role>PointOfContact</ows:Role>
+    </ows:ServiceContact>
+  </ows:ServiceProvider>
+  <ows:OperationsMetadata>
+    <ows:Operation name="GetCapabilities">
+      <ows:DCP>
+        <ows:HTTP>
+          <ows:Post xlink:href="http://localhost:8081/wfs/public"/>
+        </ows:HTTP>
+      </ows:DCP>
+      <ows:Parameter name="AcceptVersions">
+        <ows:AllowedValues>
+          <ows:Value>2.0.0</ows:Value>
+        </ows:AllowedValues>
+      </ows:Parameter>
+      <ows:Parameter name="AcceptFormats">
+        <ows:AllowedValues>
+          <ows:Value>text/xml</ows:Value>
+        </ows:AllowedValues>
+      </ows:Parameter>
+      <ows:Parameter name="Sections">
+        <ows:AllowedValues>
+          <ows:Value>ServiceIdentification</ows:Value>
+          <ows:Value>ServiceProvider</ows:Value>
+          <ows:Value>OperationsMetadata</ows:Value>
+          <ows:Value>FeatureTypeList</ows:Value>
+          <ows:Value>Filter_Capabilities</ows:Value>
+        </ows:AllowedValues>
+      </ows:Parameter>
+    </ows:Operation>
+    <ows:Operation name="DescribeFeatureType">
+      <ows:DCP>
+        <ows:HTTP>
+          <ows:Post xlink:href="http://localhost:8081/wfs/public"/>
+        </ows:HTTP>
+      </ows:DCP>
+      <ows:Parameter name="typeName">
+        <ows:AllowedValues/>
+      </ows:Parameter>
+      <ows:Parameter name="outputFormat">
+        <ows:AllowedValues>
+          <ows:Value>application/gml+xml; version=3.2</ows:Value>
+        </ows:AllowedValues>
+      </ows:Parameter>
+    </ows:Operation>
+    <ows:Operation name="GetFeature">
+      <ows:DCP>
+        <ows:HTTP>
+          <ows:Post xlink:href="http://localhost:8081/wfs/public"/>
+        </ows:HTTP>
+      </ows:DCP>
+      <ows:Parameter name="typeNames">
+        <ows:AllowedValues/>
+      </ows:Parameter>
+      <ows:Parameter name="srsName">
+        <ows:AllowedValues/>
+      </ows:Parameter>
+      <ows:Parameter name="bbox">
+        <ows:AllowedValues/>
+      </ows:Parameter>
+      <ows:Parameter name="filter">
+        <ows:AllowedValues/>
+      </ows:Parameter>
+      <ows:Parameter name="propertyName">
+        <ows:AllowedValues/>
+      </ows:Parameter>
+      <ows:Parameter name="sortBy">
+        <ows:AllowedValues/>
+      </ows:Parameter>
+      <ows:Parameter name="count">
+        <ows:AllowedValues/>
+      </ows:Parameter>
+      <ows:Parameter name="startIndex">
+        <ows:AllowedValues/>
+      </ows:Parameter>
+      <ows:Parameter name="resultType">
+        <ows:AllowedValues>
+          <ows:Value>results</ows:Value>
+          <ows:Value>hits</ows:Value>
+        </ows:AllowedValues>
+      </ows:Parameter>
+      <ows:Parameter name="outputFormat">
+        <ows:AllowedValues>
+          <ows:Value>application/gml+xml; version=3.2</ows:Value>
+          <ows:Value>application/json</ows:Value>
+        </ows:AllowedValues>
+      </ows:Parameter>
+      <ows:Parameter name="resolve">
+        <ows:AllowedValues>
+          <ows:Value>none</ows:Value>
+          <ows:Value>local</ows:Value>
+        </ows:AllowedValues>
+      </ows:Parameter>
+      <ows:Constraint name="PagingIsTransactionSafe">
+        <ows:NoValues/>
+        <ows:DefaultValue>FALSE</ows:DefaultValue>
+      </ows:Constraint>
+      <ows:Constraint name="CountDefault">
+        <ows:NoValues/>
+        <ows:DefaultValue>1000000</ows:DefaultValue>
+      </ows:Constraint>
+    </ows:Operation>
+    <ows:Constraint name="ImplementsBasicWFS">
+      <ows:NoValues/>
+      <ows:DefaultValue>TRUE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="ImplementsTransactionalWFS">
+      <ows:NoValues/>
+      <ows:DefaultValue>FALSE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="ImplementsLockingWFS">
+      <ows:NoValues/>
+      <ows:DefaultValue>FALSE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="KVPEncoding">
+      <ows:NoValues/>
+      <ows:DefaultValue>TRUE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="XMLEncoding">
+      <ows:NoValues/>
+      <ows:DefaultValue>TRUE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="SOAPEncoding">
+      <ows:NoValues/>
+      <ows:DefaultValue>FALSE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="ImplementsInheritance">
+      <ows:NoValues/>
+      <ows:DefaultValue>FALSE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="ImplementsRemoteResolve">
+      <ows:NoValues/>
+      <ows:DefaultValue>FALSE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="ImplementsResultPaging">
+      <ows:NoValues/>
+      <ows:DefaultValue>TRUE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="ImplementsStandardJoins">
+      <ows:NoValues/>
+      <ows:DefaultValue>FALSE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="ImplementsSpatialJoins">
+      <ows:NoValues/>
+      <ows:DefaultValue>FALSE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="ImplementsTemporalJoins">
+      <ows:NoValues/>
+      <ows:DefaultValue>FALSE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="ImplementsFeatureVersioning">
+      <ows:NoValues/>
+      <ows:DefaultValue>FALSE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="ManageStoredQueries">
+      <ows:NoValues/>
+      <ows:DefaultValue>FALSE</ows:DefaultValue>
+    </ows:Constraint>
+    <ows:Constraint name="QueryExpressions">
+      <ows:AllowedValues>
+        <ows:Value>wfs:Query</ows:Value>
+        <ows:Value>wfs:StoredQuery</ows:Value>
+      </ows:AllowedValues>
+    </ows:Constraint>
+  </ows:OperationsMetadata>
+  <wfs:FeatureTypeList>
+    <wfs:FeatureType>
+      <wfs:Name>ctry:Country</wfs:Name>
+      <wfs:Title xml:lang="en">Countries of the World</wfs:Title>
+      <wfs:Abstract xml:lang="en">Describes the general properties of the world countries.</wfs:Abstract>
+      <ows:Keywords>
+        <ows:Keyword>capital</ows:Keyword>
+        <ows:Keyword>population</ows:Keyword>
+        <ows:Keyword>country</ows:Keyword>
+        <ows:Keyword>continent</ows:Keyword>
+        <ows:Keyword>region</ows:Keyword>
+      </ows:Keywords>
+      <wfs:DefaultCRS>urn:ogc:def:crs:EPSG::4326</wfs:DefaultCRS>
+      <wfs:OutputFormats>net.opengis.wfs20.impl.OutputFormatListTypeImpl@127a7272 (group: [wfs:format=application/gml+xml; version=3.2])</wfs:OutputFormats>
+      <ows:WGS84BoundingBox>
+        <ows:LowerCorner>-180.0 -90.0</ows:LowerCorner>
+        <ows:UpperCorner>180.0 90.0</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+    </wfs:FeatureType>
+    <wfs:FeatureType>
+      <wfs:Name>wc:Cities</wfs:Name>
+      <wfs:Title xml:lang="en">Cities of the World</wfs:Title>
+      <wfs:Abstract xml:lang="en">Describes the general properties of the world cities.</wfs:Abstract>
+      <ows:Keywords>
+        <ows:Keyword>city</ows:Keyword>
+        <ows:Keyword>population</ows:Keyword>
+        <ows:Keyword>country</ows:Keyword>
+      </ows:Keywords>
+      <wfs:DefaultCRS>urn:ogc:def:crs:EPSG::4326</wfs:DefaultCRS>
+      <wfs:OtherCRS>urn:ogc:def:crs:EPSG::9804</wfs:OtherCRS>
+      <wfs:OtherCRS>urn:ogc:def:crs:EPSG::9805</wfs:OtherCRS>
+      <wfs:OtherCRS>urn:ogc:def:crs:EPSG::9807</wfs:OtherCRS>
+      <wfs:OutputFormats>net.opengis.wfs20.impl.OutputFormatListTypeImpl@1b956cfa (group: [wfs:format=application/gml+xml; version=3.2])</wfs:OutputFormats>
+      <ows:WGS84BoundingBox>
+        <ows:LowerCorner>-180.0 -90.0</ows:LowerCorner>
+        <ows:UpperCorner>180.0 90.0</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+    </wfs:FeatureType>
+    <wfs:FeatureType>
+      <wfs:Name>tc:Turkey</wfs:Name>
+      <wfs:Title xml:lang="en">Cities of Turkey</wfs:Title>
+      <wfs:Abstract xml:lang="en">Describes the general properties of the cities in Turkey.</wfs:Abstract>
+      <ows:Keywords>
+        <ows:Keyword>city</ows:Keyword>
+        <ows:Keyword>turkey</ows:Keyword>
+      </ows:Keywords>
+      <wfs:DefaultCRS>urn:ogc:def:crs:EPSG::4326</wfs:DefaultCRS>
+      <wfs:OtherCRS>urn:ogc:def:crs:EPSG::9804</wfs:OtherCRS>
+      <wfs:OtherCRS>urn:ogc:def:crs:EPSG::9805</wfs:OtherCRS>
+      <wfs:OtherCRS>urn:ogc:def:crs:EPSG::9807</wfs:OtherCRS>
+      <wfs:OutputFormats>net.opengis.wfs20.impl.OutputFormatListTypeImpl@315f09ef (group: [wfs:format=application/gml+xml; version=3.2])</wfs:OutputFormats>
+      <ows:WGS84BoundingBox>
+        <ows:LowerCorner>26.0 36.0</ows:LowerCorner>
+        <ows:UpperCorner>45.0 42.0</ows:UpperCorner>
+      </ows:WGS84BoundingBox>
+    </wfs:FeatureType>
+  </wfs:FeatureTypeList>
+  <fes:Filter_Capabilities>
+    <fes:Conformance>
+      <fes:Constraint name="ImplementsQuery"><ows:Yes/></fes:Constraint>
+      <fes:Constraint name="ImplementsAdHocQuery"><ows:Yes/></fes:Constraint>
+      <fes:Constraint name="ImplementsMinStandardFilter"><ows:Yes/></fes:Constraint>
+      <fes:Constraint name="ImplementsStandardFilter"><ows:Yes/></fes:Constraint>
+      <fes:Constraint name="ImplementsSpatialFilter"><ows:Yes/></fes:Constraint>
+      <fes:Constraint name="ImplementsTemporalFilter"><ows:Yes/></fes:Constraint>
+      <fes:Constraint name="ImplementsSorting"><ows:Yes/></fes:Constraint>
+      <fes:Constraint name="ImplementsFunctions"><ows:No/></fes:Constraint>
+      <fes:Constraint name="ImplementsVersionNav"><ows:No/></fes:Constraint>
+    </fes:Conformance>
+    <fes:Id_Capabilities>
+      <fes:ResourceIdentifier name="fes:ResourceId"/>
+    </fes:Id_Capabilities>
+    <fes:Scalar_Capabilities>
+      <fes:LogicalOperators/>
+      <fes:ComparisonOperators>
+        <fes:ComparisonOperator name="EqualTo"/>
+        <fes:ComparisonOperator name="NotEqualTo"/>
+        <fes:ComparisonOperator name="LessThan"/>
+        <fes:ComparisonOperator name="GreaterThan"/>
+        <fes:ComparisonOperator name="LessThanOrEqualTo"/>
+        <fes:ComparisonOperator name="GreaterThanOrEqualTo"/>
+        <fes:ComparisonOperator name="Like"/>
+        <fes:ComparisonOperator name="Between"/>
+        <fes:ComparisonOperator name="NullCheck"/>
+      </fes:ComparisonOperators>
+    </fes:Scalar_Capabilities>
+    <fes:Spatial_Capabilities>
+      <fes:GeometryOperands>
+        <fes:GeometryOperand name="gml:Envelope"/>
+        <fes:GeometryOperand name="gml:Point"/>
+        <fes:GeometryOperand name="gml:MultiPoint"/>
+        <fes:GeometryOperand name="gml:LineString"/>
+        <fes:GeometryOperand name="gml:MultiLineString"/>
+        <fes:GeometryOperand name="gml:Polygon"/>
+        <fes:GeometryOperand name="gml:MultiPolygon"/>
+        <fes:GeometryOperand name="gml:GeometryCollection"/>
+      </fes:GeometryOperands>
+      <fes:SpatialOperators>
+        <fes:SpatialOperator name="BBOX"/>
+        <fes:SpatialOperator name="Equals"/>
+        <fes:SpatialOperator name="Disjoint"/>
+        <fes:SpatialOperator name="Intersects"/>
+        <fes:SpatialOperator name="Touches"/>
+        <fes:SpatialOperator name="Crosses"/>
+        <fes:SpatialOperator name="Within"/>
+        <fes:SpatialOperator name="Contains"/>
+        <fes:SpatialOperator name="Overlaps"/>
+        <fes:SpatialOperator name="DWithin"/>
+        <fes:SpatialOperator name="Beyond"/>
+      </fes:SpatialOperators>
+    </fes:Spatial_Capabilities>
+            <fes:Temporal_Capabilities>
+            <fes:TemporalOperands>
+                <fes:TemporalOperand name="gml:TimeInstant"/>
+                <fes:TemporalOperand name="gml:TimePeriod"/>
+            </fes:TemporalOperands>
+            <fes:TemporalOperators>
+                <fes:TemporalOperator name="After"/>
+                <fes:TemporalOperator name="Before"/>
+                <fes:TemporalOperator name="During"/>
+                <fes:TemporalOperator name="Begins"/>
+                <fes:TemporalOperator name="Ends"/>
+                <fes:TemporalOperator name="TEquals"/>
+            </fes:TemporalOperators>
+        </fes:Temporal_Capabilities>
+  </fes:Filter_Capabilities>
+</wfs:WFS_Capabilities>

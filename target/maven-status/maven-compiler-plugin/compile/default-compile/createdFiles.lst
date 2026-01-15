@@ -1,0 +1,5 @@
+org\example\MockFeatureFactory.class
+org\example\Main.class
+org\example\WFSGetCapabilitiesResponse.class
+org\example\WFSGetFeatureResponse.class
+org\example\WFSGetFeatureService.class
