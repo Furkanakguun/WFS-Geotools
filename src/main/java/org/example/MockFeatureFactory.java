@@ -18,7 +18,7 @@ public class MockFeatureFactory {
         GeometryFactory geometryFactory = JTSFactoryFinder.getGeometryFactory(null);
         DefaultFeatureCollection featureCollection = new DefaultFeatureCollection();
 
-        // Feature Type: Geometry base type
+        // Feature Type: Geometry base type with enhanced attributes
         SimpleFeatureTypeBuilder typeBuilder = new SimpleFeatureTypeBuilder();
         typeBuilder.setName("MixedGeometryType");
         typeBuilder.setNamespaceURI("http://www.example.com/test");
@@ -27,6 +27,10 @@ public class MockFeatureFactory {
         typeBuilder.add("geom", Geometry.class);
         typeBuilder.add("name", String.class);
         typeBuilder.add("type", String.class);
+        typeBuilder.add("id", Integer.class);
+        typeBuilder.add("category", String.class);
+        typeBuilder.add("area", Double.class);
+        typeBuilder.add("length", Double.class);
         SimpleFeatureType featureType = typeBuilder.buildFeatureType();
 
         SimpleFeatureBuilder featureBuilder = new SimpleFeatureBuilder(featureType);
@@ -37,6 +41,10 @@ public class MockFeatureFactory {
             featureBuilder.set("geom", point);
             featureBuilder.set("name", "Point #" + i);
             featureBuilder.set("type", "POINT");
+            featureBuilder.set("id", i + 1);
+            featureBuilder.set("category", "POI");
+            featureBuilder.set("area", 0.0);
+            featureBuilder.set("length", 0.0);
             featureCollection.add(featureBuilder.buildFeature("point." + i));
         }
 
@@ -47,6 +55,10 @@ public class MockFeatureFactory {
         featureBuilder.set("geom", line1);
         featureBuilder.set("name", "Road A");
         featureBuilder.set("type", "LINESTRING");
+        featureBuilder.set("id", 6);
+        featureBuilder.set("category", "Transportation");
+        featureBuilder.set("area", 0.0);
+        featureBuilder.set("length", line1.getLength());
         featureCollection.add(featureBuilder.buildFeature("linestring.1"));
 
         LineString line2 = geometryFactory.createLineString(new Coordinate[]{
@@ -55,6 +67,10 @@ public class MockFeatureFactory {
         featureBuilder.set("geom", line2);
         featureBuilder.set("name", "Road B");
         featureBuilder.set("type", "LINESTRING");
+        featureBuilder.set("id", 7);
+        featureBuilder.set("category", "Transportation");
+        featureBuilder.set("area", 0.0);
+        featureBuilder.set("length", line2.getLength());
         featureCollection.add(featureBuilder.buildFeature("linestring.2"));
 
         LineString line3 = geometryFactory.createLineString(new Coordinate[]{
@@ -63,6 +79,10 @@ public class MockFeatureFactory {
         featureBuilder.set("geom", line3);
         featureBuilder.set("name", "Road C");
         featureBuilder.set("type", "LINESTRING");
+        featureBuilder.set("id", 8);
+        featureBuilder.set("category", "Transportation");
+        featureBuilder.set("area", 0.0);
+        featureBuilder.set("length", line3.getLength());
         featureCollection.add(featureBuilder.buildFeature("linestring.3"));
 
         // Polygons
@@ -73,6 +93,10 @@ public class MockFeatureFactory {
         featureBuilder.set("geom", polygon1);
         featureBuilder.set("name", "Building A");
         featureBuilder.set("type", "POLYGON");
+        featureBuilder.set("id", 9);
+        featureBuilder.set("category", "Building");
+        featureBuilder.set("area", polygon1.getArea());
+        featureBuilder.set("length", polygon1.getLength());
         featureCollection.add(featureBuilder.buildFeature("polygon.1"));
 
         Polygon polygon2 = geometryFactory.createPolygon(new Coordinate[]{
@@ -82,6 +106,10 @@ public class MockFeatureFactory {
         featureBuilder.set("geom", polygon2);
         featureBuilder.set("name", "Park Area");
         featureBuilder.set("type", "POLYGON");
+        featureBuilder.set("id", 10);
+        featureBuilder.set("category", "Recreation");
+        featureBuilder.set("area", polygon2.getArea());
+        featureBuilder.set("length", polygon2.getLength());
         featureCollection.add(featureBuilder.buildFeature("polygon.2"));
 
         // Polygon with hole
@@ -97,6 +125,10 @@ public class MockFeatureFactory {
         featureBuilder.set("geom", polygon3);
         featureBuilder.set("name", "Building B (with courtyard)");
         featureBuilder.set("type", "POLYGON");
+        featureBuilder.set("id", 11);
+        featureBuilder.set("category", "Building");
+        featureBuilder.set("area", polygon3.getArea());
+        featureBuilder.set("length", polygon3.getLength());
         featureCollection.add(featureBuilder.buildFeature("polygon.3"));
 
         return featureCollection;
